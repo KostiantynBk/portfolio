@@ -38,6 +38,34 @@ systemd/Ubuntu, trading-research CLIs.
 
 ## Hackathons
 
+### ThoughtPartner — A Private Second Opinion on Your Plan (#BuildHybridAI 2026, Nov 2026)
+
+**Repository & setup:** https://github.com/KostiantynBk/buildhybridai-2026-app
+
+**Live demo:** https://buildhybridai-2026-2c9f2.web.app (desktop Chrome with built-in AI for on-device mode)
+
+**Devpost submission:** https://devpost.com/software/thoughtpartner
+
+**Demo video:** https://youtu.be/Bj3ygLC3UMY
+
+**Status:** Submitted solo entry, Web/Chrome track; deployed hackathon prototype.
+
+**Tech stack:** React, TypeScript, Vite, IndexedDB, Chrome Prompt API, Gemma 4 (tested on-device), Gemini 3.5 Flash-Lite with Google Search grounding, Firebase AI Logic, App Check, Remote Config and Hosting
+
+ThoughtPartner helps solo builders find assumptions worth checking and discover similar work without sending their full project plan to the cloud. In on-device mode, Chrome reads the plan and drafts a research question or a short idea description locally. Cloud research receives only the text the user reviews and approves, along with a fixed instruction.
+
+**How it works:**
+
+* **Read locally.** Chrome's built-in model extracts assumptions, decisions and open questions from Markdown. Application code verifies each quote against the plan, and IndexedDB keeps the notebook and its history in the browser.
+* **Research with approval.** Firebase AI Logic routes approved questions or descriptions to Gemini with Google Search grounding. Results appear with sources; an Outbox records what was sent. Cloud processing of the plan itself is a separate opt-in, not an automatic fallback.
+* **Flag outdated answers.** The app tracks which statements an answer depends on and flags it when those statements change, without sending the answer back to a model.
+
+**Evidence & limitations:** On one 1,333-word plan, the first build extracted **0 of 4** known risky assumptions. After fixes for Markdown structure and stalled calls, four reruns on the same plan extracted **3–4 of 4** and flagged **1–3 of 4** as worth checking. These runs used Gemma 4 on one Windows laptop and the same plan used to guide the fixes; they do not establish accuracy on unseen plans or on Gemini Nano v3. [Full results](https://github.com/KostiantynBk/buildhybridai-2026-app#results-and-limits).
+
+**Why it matters:** ThoughtPartner shows how to combine local inference and cloud research with a clear approval boundary and deterministic checks. It builds on the Sidethought concept below, but reuses none of its code.
+
+---
+
 ### Proof of Done — Evidence for AI's “Done” (Vultr Agent Rush Hackathon, Nov 2026)
 
 **Repository & setup:** https://github.com/KostiantynBk/proof-of-done

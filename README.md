@@ -38,7 +38,7 @@ systemd/Ubuntu, trading-research CLIs.
 
 ## Hackathons
 
-### ThoughtPartner — A Private Second Opinion on Your Plan (#BuildHybridAI 2026, Nov 2026)
+### ThoughtPartner — An Independent Perspective on Your Idea (#BuildHybridAI 2026, Nov 2026)
 
 **Repository & setup:** https://github.com/KostiantynBk/buildhybridai-2026-app
 
@@ -52,15 +52,17 @@ systemd/Ubuntu, trading-research CLIs.
 
 **Tech stack:** React, TypeScript, Vite, IndexedDB, Chrome Prompt API, Gemma 4 (tested on-device), Gemini 3.5 Flash-Lite with Google Search grounding, Firebase AI Logic, App Check, Remote Config and Hosting
 
-ThoughtPartner helps solo builders find assumptions worth checking and discover similar work without sending their full project plan to the cloud. In on-device mode, Chrome reads the plan and drafts a research question or a short idea description locally. Cloud research receives only the text the user reviews and approves, along with a fixed instruction.
+I built ThoughtPartner to give solo builders an independent, source-backed perspective on their product ideas: what already exists, where their idea might differ, and what they could build on or combine. It brings related work and its sources into the planning process so builders can judge those connections for themselves.
 
 **How it works:**
 
-* **Read locally.** Chrome's built-in model extracts assumptions, decisions and open questions from Markdown. Application code verifies each quote against the plan, and IndexedDB keeps the notebook and its history in the browser.
-* **Research with approval.** Firebase AI Logic routes approved questions or descriptions to Gemini with Google Search grounding. Results appear with sources; an Outbox records what was sent. Cloud processing of the plan itself is a separate opt-in, not an automatic fallback.
+* **Research the idea.** “Research this idea” drafts a short description of the plan. The builder can edit it and must approve it before Firebase AI Logic sends it to Gemini with Google Search grounding. The response includes sources, and the Outbox shows what was sent.
+* **Keep planning local.** In on-device mode, Chrome's built-in model reads Markdown, flags assumptions worth checking, and drafts research questions. Code verifies quotes against the plan, and IndexedDB keeps the notebook and history in the browser. Cloud processing of the plan is a separate opt-in, not an automatic fallback.
 * **Flag outdated answers.** The app tracks which statements an answer depends on and flags it when those statements change, without sending the answer back to a model.
 
-**Evidence & limitations:** On one 1,333-word plan, the first build extracted **0 of 4** known risky assumptions. After fixes for Markdown structure and stalled calls, four reruns on the same plan extracted **3–4 of 4** and flagged **1–3 of 4** as worth checking. These runs used Gemma 4 on one Windows laptop and the same plan used to guide the fixes; they do not establish accuracy on unseen plans or on Gemini Nano v3. [Full results](https://github.com/KostiantynBk/buildhybridai-2026-app#results-and-limits).
+**Evidence & limitations:** In a small trial, the app surfaced useful related work in **4 of 4 idea-research runs**. I chose the ideas and was the only rater; this does not establish that the app reliably judges originality or improves decisions.
+
+On one 1,333-word plan, the first build extracted **0 of 4** known risky assumptions. After fixes for Markdown structure and stalled calls, four reruns on the same plan extracted **3–4 of 4** and flagged **1–3 of 4** as worth checking. These runs used Gemma 4 on one Windows laptop and the same plan used to guide the fixes; they do not establish accuracy on unseen plans or on Gemini Nano v3. [Full results](https://github.com/KostiantynBk/buildhybridai-2026-app#results-and-limits).
 
 **Why it matters:** ThoughtPartner shows how to combine local inference and cloud research with a clear approval boundary and deterministic checks. It builds on the Sidethought concept below, but reuses none of its code.
 

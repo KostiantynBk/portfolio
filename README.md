@@ -593,7 +593,7 @@ This role covers the hands-on build phase at Mediaverse — wiring agent tools t
 ### Technical Project Manager / Solutions Architect — Mediaverse Pte. Ltd.
 
 **Role:** Technical Project Manager / Solutions Architect (transitioned from AI Systems Developer)  
-**Period:** 05/2026 – 10/2026<br>
+**Period:** 05/2026 – 12/2026<br>
 **Type:** Remote contractor, NDA-protected codebase and strategy content
 
 Owned specification and architecture for a private algorithmic trading system spanning a live deterministic strategy track and a general-purpose backtesting/execution platform, translating a domain expert's informally-validated strategy logic into implementable, traceable specs.
